@@ -1,0 +1,27 @@
+﻿html { scrollbar-gutter:stable; }
+html.intro-running { overflow:hidden; }
+.cinematic-intro { position:fixed;inset:0;z-index:20000;background:#f4f4f2;color:#171817;display:grid;place-items:center;transform:translateY(0);transition:transform .7s cubic-bezier(.76,0,.24,1); }
+.intro-content { width:min(660px,calc(100% - 48px)); }
+.intro-label,.intro-counter,.intro-skip { font:11px 'DM Mono',monospace;letter-spacing:.14em; }
+.intro-label { animation:intro-fade .5s both; }
+.intro-name { margin:32px 0 40px;font:500 clamp(60px,10vw,130px)/1.03 Inter,sans-serif;letter-spacing:-.065em; }
+.intro-name>span { display:block;overflow:hidden;padding-bottom:.12em; }
+.intro-name b { display:block;font-weight:500;animation:intro-rise .9s .2s cubic-bezier(.22,1,.36,1) both; }
+.intro-name>span+span b { animation-delay:.32s; }
+.intro-name em { font-family:Georgia,'Times New Roman',serif;font-weight:400; }
+.intro-track { height:1px;background:#d4d4cf;overflow:hidden; }
+.intro-track i { display:block;height:100%;background:#171817;transform-origin:left;animation:intro-progress 2.2s linear both; }
+.intro-counter { display:block;text-align:right;margin-top:14px; }
+.intro-skip { position:absolute;right:clamp(20px,5vw,64px);bottom:32px;min-height:44px;padding:12px;border:0;background:none;color:inherit;cursor:pointer; }
+.cinematic-intro.intro-exit { transform:translateY(-100%); }
+.hero-enter #navbar { animation:intro-nav .6s .1s both; }
+.hero-enter #hero .hero-name span { animation:intro-rise .8s .2s both; }
+.hero-enter #hero .hero-name span+span { animation-delay:.3s; }
+.hero-enter .orb-stage { animation:intro-orb .9s .4s both; }
+.hero-enter .hero-btns { animation:intro-rise .7s .6s both; }
+@keyframes intro-rise { from { transform:translateY(105%);opacity:0; } to { transform:translateY(0);opacity:1; } }
+@keyframes intro-fade { from { opacity:0; } to { opacity:1; } }
+@keyframes intro-nav { from { opacity:0;transform:translateY(-16px); } to { opacity:1;transform:none; } }
+@keyframes intro-orb { from { opacity:0;transform:scale(.92); } to { opacity:1;transform:scale(1); } }
+@keyframes intro-progress { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+@media(prefers-reduced-motion:reduce) { .cinematic-intro { transition:opacity .3s!important; }.cinematic-intro.intro-exit { transform:none;opacity:0; }.intro-name b,.intro-label,.intro-track i { animation:none!important; }.hero-enter * { animation:none!important; } }
