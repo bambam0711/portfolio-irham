@@ -1,4 +1,4 @@
-/* Shared editorial grid and rhythm, layered over the existing site. */
+﻿/* Shared editorial grid and rhythm, layered over the existing site. */
 :root,body.light { --bg:#f4f4f2;--bg2:#eeeee9;--bg3:#e5e5df;--text:#191a18;--muted:#62645e;--accent:#292c26;--accent2:#5e6659;--border:#d7d8d1;--card:#fafaf7;--max:1280px;--gutter:clamp(20px,5vw,64px);--rhythm:clamp(96px,14vh,160px); }
 body { color:var(--text);font-size:clamp(14px,1vw,16px); }
 section { padding:var(--rhythm) max(var(--gutter),calc((100% - 1280px)/2)); }
@@ -51,4 +51,15 @@ section>* { min-width:0; }section>.section-sub,.about-copy p { max-width:60ch; }
 .contact-showcase { align-items:end;gap:32px; }.contact-email { color:#edf1e7;border-color:#8b997c;min-height:44px;overflow-wrap:anywhere; }.contact-email span { transition:transform .25s; }.contact-email:hover span { transform:translate(3px,-3px); }.contact-intro p { color:#b9beb2; }
 #contact .ccard,#contact .contact-form { background:#21271c!important;border-color:#414b37; }#contact .form-input,#contact .form-textarea { background:#171c13;border-color:#59634f; }#contact .form-submit { background:#d4dec9;color:#20261b; }.contact-photo { background:#edf0e7;border-color:#aeb8a1; }.contact-photo span { color:#46523a; }.contact-stack-caption { color:#b5c0a8; }.site-footer { background:#171b14;color:#b9beb2;border-color:#3d4436; }
 .reveal { transition:opacity .65s,transform .65s; }.reveal:not(.visible) { transform:translateY(24px); }
-
+@media(max-width:1100px) { .nav-links { gap:6px; }.nav-link { font-size:10px; } }
+@media(max-width:800px) { #navbar { height:68px; }.nav-menu-btn { display:flex; }.nav-links { display:none; }.nav-links.open { display:flex;position:absolute;top:68px;left:var(--gutter);right:var(--gutter);flex-direction:column;background:#f4f4f2!important;border:1px solid #d7d8d1!important;padding:16px; }.skills-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:700px) { .reference-edition #hero .hero-inner { display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px; }#hero .hero-copy { grid-column:1/-1;grid-row:1;text-align:center; }#hero .overview-right { grid-column:1/-1;grid-row:3;text-align:center;max-width:100%; }#hero .hero-name { font-size:clamp(46px,10vw,68px)!important; }.reference-edition #hero .hero-visual { grid-column:1/-1;grid-row:2;height:250px;min-height:0;margin:0; }#hero .orb-stage .black-orb { width:195px; }#hero .lanyard-stage { transform:scale(.22);right:0;top:0; }#hero .hero-btns,.social-row { justify-content:center;flex-wrap:wrap; }#hero .hero-scroll-badge { margin:24px auto 0; }#hero.hero-scroll-scene { padding-top:100px!important; }.skills-grid { grid-template-columns:1fr; }#bento { padding-inline:6%;scroll-padding-inline:6%; }#bento>.pcard { flex-basis:100%; }.contact-showcase { grid-template-columns:1fr; }.contact-photo-stack { max-width:300px; }.contact-photo { width:200px; }.contact-photo img { height:165px; }.contact-email { font-size:clamp(12px,3.5vw,18px); }.hero-tagline { margin-inline:auto; }.journal-grid { padding-inline:0; } }
+@media(prefers-reduced-motion:reduce) { *,*:before,*:after { scroll-behavior:auto!important;animation:none!important;transition:none!important; }.reveal { opacity:1!important;transform:none!important; }#bento>.pcard { transform:none;opacity:1; } }
+.skip-content{position:fixed;top:8px;left:20px;z-index:21000;padding:12px 18px;background:#191a18;color:white;transform:translateY(-160%)}.skip-content:focus{transform:none}
+/* Override the former dark hero ink, including its text-fill declaration. */
+#hero .hero-name span { color:#191a18!important;-webkit-text-fill-color:#191a18!important; }
+#hero .hero-name { overflow:hidden; }
+#hero .hero-name>span { display:block; }
+.section-title .word-mask,.section-title .reveal-word { font-family:inherit;font-style:inherit; }
+#contact .ccard-icon { color:#d1d9c6; }
+@media(min-width:701px) and (max-height:760px) { #hero.hero-scroll-scene { padding-top:96px!important; }#hero .hero-name { font-size:clamp(44px,5vw,68px)!important; }.reference-edition #hero .hero-visual { height:360px; }#hero .hero-tagline { line-height:1.55!important; }#hero .hero-scroll-badge { margin-top:12px; } }
