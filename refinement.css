@@ -34,4 +34,8 @@ section>* { min-width:0; }section>.section-sub,.about-copy p { max-width:60ch; }
 .orbit-ring { position:absolute;width:94%;height:34%;border:1px solid #92988b;border-radius:50%;transform:rotate(-27deg); }.orbit-ring+ .orbit-ring { transform:rotate(30deg); }
 #hero .lanyard-stage { position:absolute;width:400px;height:800px;left:auto;right:-15px;top:5%;transform:scale(.30);transform-origin:top right;background:none;pointer-events:none; }
 #hero .lanyard-card { pointer-events:auto; }#hero .lanyard-label,#hero .lanyard-hint { display:none; }
+.info-card,.skill-cat-card,.achieve-card,.result-card,.resume-section-card,.resume-preview-panel,.bio-card,.timeline-item { background:#fafaf7!important;border:1px solid var(--border)!important;color:var(--text); }
+.info-card,.skill-cat-card,.timeline-item { transition:transform .25s,box-shadow .25s; }
+.info-card:hover,.skill-cat-card:hover,.timeline-item:hover { transform:translateY(-4px);box-shadow:0 12px 28px #20251a0a!important;border-color:#9ba68e!important; }
+.skills-grid { align-items:stretch;gap:24px; }.skill-cat-card { height:100%;overflow:visible; }.skill-item { border-color:#d7d8d1; }.skill-item:hover { background:#e9ede4; }.skill-desc { color:var(--muted); }.timeline-item .tl-year,.result-val { color:#4b5b3d!important; }
 
