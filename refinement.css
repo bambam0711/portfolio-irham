@@ -38,4 +38,11 @@ section>* { min-width:0; }section>.section-sub,.about-copy p { max-width:60ch; }
 .info-card,.skill-cat-card,.timeline-item { transition:transform .25s,box-shadow .25s; }
 .info-card:hover,.skill-cat-card:hover,.timeline-item:hover { transform:translateY(-4px);box-shadow:0 12px 28px #20251a0a!important;border-color:#9ba68e!important; }
 .skills-grid { align-items:stretch;gap:24px; }.skill-cat-card { height:100%;overflow:visible; }.skill-item { border-color:#d7d8d1; }.skill-item:hover { background:#e9ede4; }.skill-desc { color:var(--muted); }.timeline-item .tl-year,.result-val { color:#4b5b3d!important; }
+.project-search { background:#fafaf7;color:var(--text);border-color:var(--border); }.filter-btn.active { background:#252822;border-color:#252822;color:white; }
+#bento { padding:26px 18% 32px;gap:24px;scrollbar-width:none;align-items:stretch;scroll-padding-inline:18%; }#bento::-webkit-scrollbar { display:none; }
+#bento>.pcard { flex:0 0 100%;min-width:0;scroll-snap-align:center;background:#fafaf7;border-color:var(--border);transform:scale(.94);opacity:.55;transition:transform .35s,opacity .35s;display:flex;flex-direction:column; }
+#bento>.pcard.is-active,#bento>.pcard:focus-visible { opacity:1;transform:scale(1); }#bento>.pcard:hover { transform:scale(1); }
+.pcard .project-image-reveal { aspect-ratio:16/10;overflow:hidden; }.pcard .pimg,.pcard .pimg-placeholder { width:100%;height:100%;object-fit:cover; }.pcard .ptitle { min-height:2.7em;line-height:1.35; }.pcard .ptags { margin-top:auto; }.project-category { color:#62645e; }
+.carousel-controls button { width:44px;height:44px;color:#30372a;border-color:#b8bfaf; }.carousel-controls button:hover { background:#e3e8dc;border-color:#65725a; }
+.carousel-pagination { display:flex;justify-content:center;gap:4px; }.carousel-pagination button { width:44px;height:44px;background:none;border:0;cursor:pointer;display:grid;place-items:center; }.carousel-pagination button:before { content:'';width:5px;height:5px;border-radius:50%;background:#a3aa9c;transition:transform .25s; }.carousel-pagination button[aria-current='true']:before { transform:scale(1.5);background:#252822; }
 
