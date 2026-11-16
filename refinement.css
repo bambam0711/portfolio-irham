@@ -1,0 +1,37 @@
+/* Shared editorial grid and rhythm, layered over the existing site. */
+:root,body.light { --bg:#f4f4f2;--bg2:#eeeee9;--bg3:#e5e5df;--text:#191a18;--muted:#62645e;--accent:#292c26;--accent2:#5e6659;--border:#d7d8d1;--card:#fafaf7;--max:1280px;--gutter:clamp(20px,5vw,64px);--rhythm:clamp(96px,14vh,160px); }
+body { color:var(--text);font-size:clamp(14px,1vw,16px); }
+section { padding:var(--rhythm) max(var(--gutter),calc((100% - 1280px)/2)); }
+p { text-wrap:pretty; }h1,h2,h3 { text-wrap:balance; }
+section>* { min-width:0; }section>.section-sub,.about-copy p { max-width:60ch; }
+.section-title { font-size:clamp(36px,4.7vw,68px)!important;letter-spacing:-.045em; }
+.section-title span,#hero .hero-name .hero-system { font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;color:inherit!important;-webkit-text-fill-color:currentColor!important; }
+.section-tag { color:#62645e!important;font-size:clamp(10px,.8vw,12px)!important; }
+.section-sub,.hero-tagline,.pdesc,.hero-fullname,.hero-story-title,.journal-caption,.social-row a,.hero-copy:after,.overview-right .hero-fullname { color:var(--muted); }
+#navbar { padding-inline:max(var(--gutter),calc((100% - 1280px)/2));background:#f4f4f2f2!important;height:76px; }
+#navbar .nav-logo { color:#191a18!important;-webkit-text-fill-color:#191a18; }
+.nav-link { color:#62645e;min-height:44px;display:inline-flex;align-items:center; }.nav-link:hover,.nav-link[aria-current='location'] { color:#191a18; }
+.nav-link[aria-current='location']:after { height:1px;background:currentColor; }
+:where(a,button,input,textarea,[tabindex]):focus-visible { outline:2px solid #717e60;outline-offset:5px; }
+:where(button,.btn-primary,.btn-ghost,.filter-btn,.lang-wrap,.nav-menu-btn,.social-row a,.ccard) { min-height:44px; }
+.nav-menu-btn { min-width:44px; }.nav-links { gap:clamp(8px,1.4vw,24px); }
+.social-row a,.contact-email { position:relative; }.social-row a:after { content:'';position:absolute;bottom:0;left:0;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s; }.social-row a:hover:after { transform:scaleX(1); }
+.btn-primary { background:#252822!important;border-color:#252822!important;color:#fff!important; }.btn-ghost { background:transparent!important;color:#252822!important;border-color:#a9ada3!important; }
+.btn-primary:hover,.btn-ghost:hover { transform:translateY(-3px) translateX(2px); }
+.hero-tag,.about-focus-pills span,.tl-badge,.modal-tag,.pcard .ptag,.project-status { background:#e8ebe3!important;border-color:#cdd3c5!important;color:#414b35!important; }.hero-dot { background:#62754f!important; }
+#hero.hero-scroll-scene,#hero.hero-scroll-scene.scroll-ready { min-height:100svh;height:auto!important;padding:112px max(var(--gutter),calc((100% - 1280px)/2)) 32px!important; }
+.reference-edition #hero .hero-inner { display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,2vw,32px);align-items:center; }
+#hero .hero-copy { grid-column:1 / 7;grid-row:1;padding-top:0;align-self:end; }
+#hero .overview-right { grid-column:1 / 7;grid-row:2;margin:0;align-self:start;max-width:540px; }
+#hero .hero-name { font-size:clamp(48px,5.8vw,86px)!important;letter-spacing:-.055em!important;margin:18px 0!important; }
+#hero .hero-copy:after { display:none; }
+.reference-edition #hero .hero-visual { grid-column:7 / 13;grid-row:1 / 3;height:clamp(360px,55svh,540px);min-height:0;pointer-events:auto; }
+#hero .hero-story-title { font-size:clamp(18px,1.8vw,24px);line-height:1.45; }
+#hero .hero-tagline { font-size:clamp(13px,1vw,15px)!important;line-height:1.75!important; }
+#hero .hero-btns { margin-top:24px; }.reference-edition .hero-btns>a[href='#contact'] { display:inline-flex;align-items:center; }
+#hero .hero-scroll-badge { margin-top:28px;min-height:44px;color:#62645e; }
+#hero .orb-stage { position:absolute;inset:0;pointer-events:none; }.black-orb { width:clamp(230px,24vw,350px); }.orb-note { bottom:10px;color:#62645e; }
+.orbit-ring { position:absolute;width:94%;height:34%;border:1px solid #92988b;border-radius:50%;transform:rotate(-27deg); }.orbit-ring+ .orbit-ring { transform:rotate(30deg); }
+#hero .lanyard-stage { position:absolute;width:400px;height:800px;left:auto;right:-15px;top:5%;transform:scale(.30);transform-origin:top right;background:none;pointer-events:none; }
+#hero .lanyard-card { pointer-events:auto; }#hero .lanyard-label,#hero .lanyard-hint { display:none; }
+
