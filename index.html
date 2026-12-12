@@ -1,37 +1,50 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="google-site-verification" content="-ge1FH1yGr9zHjlrLEGyGoDM4Q_6PEEafGW7J6IWxK0">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio Irham Nursyafizan — developer muda dari Malaysia yang pakar dalam web development dan AI. Pelajar Matrikulasi Johor, memohon UKM FTSM 2026.">
-  <meta name="keywords" content="Irham Nursyafizan, bambam, portfolio, web developer, AI, Malaysia, UKM, FTSM">
+  <meta name="description" content="Portfolio Irham Nursyafizan — developer muda dari Malaysia yang pakar dalam web development dan AI. Pelajar Universiti Pendidikan Sultan Idris (UPSI) dalam program Sarjana Muda Kejuruteraan Perisian (Perisian Pendidikan) dengan Kepujian (AC10).">
+  <meta name="keywords" content="Irham Nursyafizan, bambam, portfolio, web developer, AI, Malaysia, UPSI, AC10">
   <meta name="author" content="Irham Nursyafizan">
   <meta property="og:title" content="bambam — Portfolio">
   <meta property="og:description" content="Web developer & AI enthusiast dari Malaysia.">
-  <meta property="og:url" content="https://01514550.portfolio-irham.pages.dev/">
+  <meta property="og:url" content="https://portfolio-irham.pages.dev/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://01514550.portfolio-irham.pages.dev/assets/og-image.png">
+  <meta property="og:image" content="https://portfolio-irham.pages.dev/assets/og-image.png">
   <meta property="og:image:alt" content="bambam.dev — Irham Nursyafizan portfolio preview">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="bambam — Portfolio">
   <meta name="twitter:description" content="Web developer & AI enthusiast dari Malaysia.">
-  <meta name="twitter:image" content="https://01514550.portfolio-irham.pages.dev/assets/og-image.png">
+  <meta name="twitter:image" content="https://portfolio-irham.pages.dev/assets/og-image.png">
   <meta name="twitter:image:alt" content="bambam.dev — Irham Nursyafizan portfolio preview">
   <title>bambam — Portfolio</title>
-  <link rel="canonical" href="https://01514550.portfolio-irham.pages.dev/">
+  <link rel="canonical" href="https://portfolio-irham.pages.dev/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#EEF1F4">
+  <script>
+    /* Boot before first paint: motion mode (hero starts in its pre-scroll state only when motion is allowed). */
+    (function () {
+      var r = document.documentElement;
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduce) r.classList.add('motion');
+      // Safety net: if GSAP never arrives, show the finished hero instead of an empty stage.
+      setTimeout(function () { if (!r.classList.contains('motion-ready')) r.classList.remove('motion'); }, 5000);
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="cinematic.css">
-  <link rel="stylesheet" href="refinement.css">
-  <script src="cinematic.js"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800&family=Big+Shoulders+Display:wght@800&display=swap">
+  <link rel="preload" as="image" href="assets/hero-person.png" fetchpriority="high">
+  <link rel="stylesheet" href="site.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
 </head>
 <body>
+<script>try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add('dark'); } catch (e) {}</script>
 
 <!-- ── NAV ── -->
 <nav id="navbar">
@@ -55,19 +68,33 @@
     </button>
     <button class="toggle-wrap" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Toggle theme" aria-pressed="false">
       <div class="toggle-track"><div class="toggle-thumb" id="thumb"></div></div>
-      <span class="toggle-lbl" id="tlbl">Dark</span>
+      <span class="toggle-lbl" id="tlbl">Light</span>
     </button>
   </div>
 </nav>
 
 <!-- ── HERO ── -->
-<section id="hero">
-  <div class="hero-glow"></div>
-  <div class="hero-glow2"></div>
-  <div class="hero-inner">
-    <div>
-      <div class="hero-tag reveal"><span class="hero-dot"></span> <span data-en="Open to opportunities" data-ms="Terbuka kepada peluang">Terbuka kepada peluang</span></div>
-      <h1 class="hero-name hero-builder reveal reveal-delay-1">
+<section id="hero" aria-labelledby="heroTitle">
+  <div class="hero-stage">
+    <div class="hero-visual">
+    <div class="hero-blobs" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+
+    <h1 class="hero-mega" id="heroTitle"><span class="sr-only">Irham Nursyafizan bin Ramli — </span><span class="hero-mega-word" aria-hidden="true">IRHAM</span></h1>
+
+    <div class="hero-person" id="heroPerson">
+      <img class="hero-person-img" src="assets/hero-person.png" alt="Irham Nursyafizan standing in a black suit" width="941" height="1160" fetchpriority="high" decoding="async">
+      <img class="hero-person-alt" alt="" aria-hidden="true" width="941" height="1160" decoding="async" hidden>
+    </div>
+
+    <div class="hero-scroll" aria-hidden="true"><span>scroll</span><i>↓</i></div>
+    </div>
+
+    <div class="hero-content">
+    <div class="hero-col hero-col-left">
+      <div class="hero-tag"><span class="hero-dot"></span> <span data-en="Open to opportunities" data-ms="Terbuka kepada peluang">Terbuka kepada peluang</span></div>
+      <p class="hero-fullname">Irham Nursyafizan bin Ramli</p>
+      <p class="hero-pillars">Web, AI &amp; IoT</p>
+      <p class="hero-name hero-builder">
         <span class="hero-static" data-en="I build" data-ms="Saya bina">Saya bina</span>
         <span class="hero-rotator" aria-label="website, projek IoT dan coding">
           <span data-en="websites" data-ms="website">website</span>
@@ -76,22 +103,23 @@
           <span data-en="code" data-ms="coding">coding</span>
           <span data-en="automation" data-ms="automasi">automasi</span>
         </span>
-      </h1>
-      <p class="hero-fullname reveal reveal-delay-2">Irham Nursyafizan bin Ramli</p>
-      <p class="hero-tagline reveal reveal-delay-2" data-en="Student developer focused on web apps, IoT systems, and practical tech projects." data-ms="Student developer yang fokus pada web app, sistem IoT, dan projek teknologi praktikal.">Student developer yang fokus pada web app, sistem IoT, dan projek teknologi praktikal.</p>
-      <div class="hero-btns reveal reveal-delay-3">
-        <a class="btn-primary" href="#projects" data-en="View Projects →" data-ms="Lihat Projek →">Lihat Projek →</a>
-        <a class="btn-ghost" href="#contact" data-en="Get in Touch" data-ms="Hubungi Saya">Hubungi Saya</a>
+      </p>
+      <p class="hero-tagline" data-en="Student at Universiti Pendidikan Sultan Idris (UPSI), pursuing the Bachelor of Software Engineering (Educational Software) with Honours (AC10). I build web apps, IoT systems, and practical tech projects." data-ms="Pelajar Universiti Pendidikan Sultan Idris (UPSI) dalam program Sarjana Muda Kejuruteraan Perisian (Perisian Pendidikan) dengan Kepujian (AC10). Saya membina web app, sistem IoT, dan projek teknologi praktikal.">Pelajar Universiti Pendidikan Sultan Idris (UPSI) dalam program Sarjana Muda Kejuruteraan Perisian (Perisian Pendidikan) dengan Kepujian (AC10). Saya membina web app, sistem IoT, dan projek teknologi praktikal.</p>
+    </div>
+    <div class="hero-col hero-col-right">
+      <div class="hero-btns">
+        <a class="btn-primary" href="#projects" data-en="View projects" data-ms="Lihat projek">Lihat projek</a>
+        <a class="btn-ghost" href="#contact" data-en="Get in touch" data-ms="Hubungi saya">Hubungi saya</a>
         <a class="btn-ghost" id="cvBtn" href="#" target="_blank" rel="noopener" data-en="Download CV" data-ms="Muat Turun CV" style="display:none;">Muat Turun CV</a>
       </div>
-      <div class="hero-stats reveal reveal-delay-4" aria-label="Portfolio highlights">
+      <div class="hero-stats" aria-label="Portfolio highlights">
         <div class="hero-stat">
-          <strong>3.93</strong>
-          <span>PNGA</span>
+          <strong>3.83</strong>
+          <span data-en="Matriculation CGPA" data-ms="PNGK Matrikulasi">Matriculation CGPA</span>
         </div>
         <div class="hero-stat">
-          <strong>2026</strong>
-          <span>UKM FTSM</span>
+          <strong>AC10</strong>
+          <span data-en="UPSI Student" data-ms="Pelajar UPSI">UPSI Student</span>
         </div>
         <div class="hero-stat">
           <strong>MY</strong>
@@ -99,8 +127,6 @@
         </div>
       </div>
     </div>
-    <div class="hero-avatar reveal reveal-delay-2">
-      <img src="https://i.ibb.co/HLntLGGf/avatar.jpg" alt="bambam" onerror="this.parentElement.textContent='BAM'">
     </div>
   </div>
 </section>
@@ -133,12 +159,8 @@
     <div class="info-grid about-facts">
     <div class="info-card" role="button" tabindex="0" onclick="openInfoModal('current')" onkeydown="handleInfoCardKey(event,'current')">
       <div class="info-label" data-en="Currently" data-ms="Kini">Kini</div>
-      <div class="info-val">Kolej Matrikulasi Johor</div>
-      <div class="info-hint" data-en="Open story" data-ms="Buka cerita">Buka cerita</div>
-    </div>
-    <div class="info-card" role="button" tabindex="0" onclick="openInfoModal('apply')" onkeydown="handleInfoCardKey(event,'apply')">
-      <div class="info-label" data-en="Applying to" data-ms="Memohon ke">Memohon ke</div>
-      <div class="info-val">UKM FTSM 2026</div>
+      <div class="info-val">Universiti Pendidikan Sultan Idris (UPSI)</div>
+      <div class="info-program" data-en="Bachelor of Software Engineering (Educational Software) with Honours (AC10)" data-ms="Sarjana Muda Kejuruteraan Perisian (Perisian Pendidikan) dengan Kepujian (AC10)">Bachelor of Software Engineering (Educational Software) with Honours (AC10)</div>
       <div class="info-hint" data-en="Open story" data-ms="Buka cerita">Buka cerita</div>
     </div>
     <div class="info-card" role="button" tabindex="0" onclick="openInfoModal('location')" onkeydown="handleInfoCardKey(event,'location')">
@@ -174,66 +196,66 @@
   <div class="skills-grid">
     <!-- Developer -->
     <div class="skill-cat-card reveal reveal-delay-1">
-      <div class="skill-cat-icon"><img class="skill-cat-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt=""></div>
+      <div class="skill-cat-icon"><img loading="lazy" decoding="async" class="skill-cat-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt=""></div>
       <div class="skill-cat-title" data-en="Developer" data-ms="Pembangun">Pembangun</div>
       <button class="skill-item" type="button" onclick="openSkillModal('html')">
-        <div class="skill-icon"><img src="https://cdn.simpleicons.org/html5/E34F26" alt="HTML5"></div>
+        <div class="skill-icon"><img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/html5/E34F26" alt="HTML5"></div>
         <div><div class="skill-name">HTML5</div><div class="skill-desc" data-en="Page structure" data-ms="Struktur laman">Struktur laman</div></div>
       </button>
       <button class="skill-item" type="button" onclick="openSkillModal('css')">
-        <div class="skill-icon"><img src="https://cdn.simpleicons.org/css/663399" alt="CSS"></div>
+        <div class="skill-icon"><img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/css/663399" alt="CSS"></div>
         <div><div class="skill-name">CSS3</div><div class="skill-desc" data-en="Layout & visual styling" data-ms="Susun atur & gaya visual">Susun atur & gaya visual</div></div>
       </button>
       <button class="skill-item" type="button" onclick="openSkillModal('javascript')">
-        <div class="skill-icon"><img src="https://cdn.simpleicons.org/javascript/F7DF1E" alt="JavaScript"></div>
+        <div class="skill-icon"><img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/javascript/F7DF1E" alt="JavaScript"></div>
         <div><div class="skill-name">JavaScript</div><div class="skill-desc" data-en="Interactive browser logic" data-ms="Logik interaktif web">Logik interaktif web</div></div>
       </button>
       <button class="skill-item" type="button" onclick="openSkillModal('vscode')">
-        <div class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="Visual Studio Code"></div>
+        <div class="skill-icon"><img loading="lazy" decoding="async" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="Visual Studio Code"></div>
         <div><div class="skill-name">VS Code</div><div class="skill-desc" data-en="Main code editor" data-ms="Editor kod utama">Editor kod utama</div></div>
       </button>
       <button class="skill-item" type="button" onclick="openSkillModal('github')">
-        <div class="skill-icon"><img src="https://cdn.simpleicons.org/github/FFFFFF" alt="GitHub"></div>
+        <div class="skill-icon"><img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/github/FFFFFF" alt="GitHub"></div>
         <div><div class="skill-name">GitHub</div><div class="skill-desc" data-en="Code storage & versioning" data-ms="Simpan kod & versi">Simpan kod & versi</div></div>
       </button>
       <button class="skill-item" type="button" onclick="openSkillModal('supabase')">
-        <div class="skill-icon"><img src="https://cdn.simpleicons.org/supabase/3FCF8E" alt="Supabase"></div>
+        <div class="skill-icon"><img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/supabase/3FCF8E" alt="Supabase"></div>
         <div><div class="skill-name">Supabase</div><div class="skill-desc" data-en="Project data backend" data-ms="Backend data projek">Backend data projek</div></div>
       </button>
     </div>
 
     <!-- AI / Data -->
     <div class="skill-cat-card reveal reveal-delay-2">
-      <div class="skill-cat-icon"><img class="skill-cat-logo" src="https://cdn.simpleicons.org/python/3776AB" alt=""></div>
+      <div class="skill-cat-icon"><img loading="lazy" decoding="async" class="skill-cat-logo" src="https://cdn.simpleicons.org/python/3776AB" alt=""></div>
       <div class="skill-cat-title">AI / Data</div>
       <button class="skill-item" type="button" onclick="openSkillModal('python')">
-        <div class="skill-icon"><img src="https://cdn.simpleicons.org/python/3776AB" alt="Python"></div>
+        <div class="skill-icon"><img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/python/3776AB" alt="Python"></div>
         <div><div class="skill-name">Python</div><div class="skill-desc" data-en="Automation & data work" data-ms="Automasi & kerja data">Automasi & kerja data</div></div>
       </button>
       <button class="skill-item" type="button" onclick="openSkillModal('colab')">
-        <div class="skill-icon"><img src="https://cdn.simpleicons.org/googlecolab/F9AB00" alt="Google Colab"></div>
+        <div class="skill-icon"><img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/googlecolab/F9AB00" alt="Google Colab"></div>
         <div><div class="skill-name">Google Colab</div><div class="skill-desc" data-en="Notebook experiments" data-ms="Eksperimen notebook">Eksperimen notebook</div></div>
       </button>
       <button class="skill-item" type="button" onclick="openSkillModal('pandas')">
-        <div class="skill-icon"><img src="https://cdn.simpleicons.org/pandas/150458" alt="Pandas"></div>
+        <div class="skill-icon"><img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/pandas/150458" alt="Pandas"></div>
         <div><div class="skill-name">Pandas</div><div class="skill-desc" data-en="Cleaning & reading data" data-ms="Bersih & baca data">Bersih & baca data</div></div>
       </button>
       <button class="skill-item" type="button" onclick="openSkillModal('tensorflow')">
-        <div class="skill-icon"><img src="https://cdn.simpleicons.org/tensorflow/FF6F00" alt="TensorFlow"></div>
+        <div class="skill-icon"><img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/tensorflow/FF6F00" alt="TensorFlow"></div>
         <div><div class="skill-name">TensorFlow</div><div class="skill-desc" data-en="Machine learning models" data-ms="Model machine learning">Model machine learning</div></div>
       </button>
     </div>
 
     <!-- Maker / IoT -->
     <div class="skill-cat-card reveal reveal-delay-3">
-      <div class="skill-cat-icon"><img class="skill-cat-logo" src="https://cdn.simpleicons.org/arduino/00878F" alt=""></div>
+      <div class="skill-cat-icon"><img loading="lazy" decoding="async" class="skill-cat-logo" src="https://cdn.simpleicons.org/arduino/00878F" alt=""></div>
       <div class="skill-cat-title" data-en="Maker / IoT" data-ms="Pembuat / IoT">Pembuat / IoT</div>
       <button class="skill-item" type="button" onclick="openSkillModal('arduino')">
-        <div class="skill-icon"><img src="https://cdn.simpleicons.org/arduino/00878F" alt="Arduino"></div>
+        <div class="skill-icon"><img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/arduino/00878F" alt="Arduino"></div>
         <div><div class="skill-name">Arduino IDE</div><div class="skill-desc" data-en="Upload code to boards" data-ms="Upload kod ke board">Upload kod ke board</div></div>
       </button>
       <button class="skill-item" type="button" onclick="openSkillModal('esp32')">
-        <div class="skill-icon"><img src="https://cdn.simpleicons.org/espressif/E7352C" alt="Espressif"></div>
+        <div class="skill-icon"><img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/espressif/E7352C" alt="Espressif"></div>
         <div><div class="skill-name">ESP32</div><div class="skill-desc" data-en="Wi-Fi microcontroller" data-ms="Mikropengawal Wi-Fi">Mikropengawal Wi-Fi</div></div>
       </button>
       <button class="skill-item" type="button" onclick="openSkillModal('blynk')">
@@ -280,62 +302,6 @@
   <div class="section-tag reveal" data-en="Background" data-ms="Latar Belakang">Latar Belakang</div>
   <h2 class="section-title reveal" data-en="Education & <span>Achievements</span>" data-ms="Pendidikan & <span>Pencapaian</span>">Pendidikan & <span>Pencapaian</span></h2>
 
-  <!-- Timeline -->
-  <div class="timeline reveal">
-    <div class="timeline-item" role="button" tabindex="0" onclick="openEducationModal('skksi')" onkeydown="handleStoryCardKey(event,'education','skksi')">
-      <div class="tl-logo tl-logo-primary">
-        <img src="assets/logos/sk-sungai-kapar-indah.jpg" alt="Logo SK Sungai Kapar Indah" onerror="this.style.display='none'">
-        <span>SKSI</span>
-      </div>
-      <div class="tl-year">2014 – 2017</div>
-      <div class="tl-school">SK Sungai Kapar Indah</div>
-      <div class="tl-location">Klang, Selangor</div>
-      <div class="tl-badges"><span class="tl-badge" data-en="Primary School" data-ms="Sekolah Rendah">Sekolah Rendah</span></div>
-    </div>
-    <div class="timeline-item" role="button" tabindex="0" onclick="openEducationModal('skrp')" onkeydown="handleStoryCardKey(event,'education','skrp')">
-      <div class="tl-logo tl-logo-primary">
-        <img src="assets/logos/sk-rantau-panjang.png" alt="Logo SK Rantau Panjang" onerror="this.style.display='none'">
-        <span>SKRP</span>
-      </div>
-      <div class="tl-year">2018 – 2019</div>
-      <div class="tl-school">SK Rantau Panjang</div>
-      <div class="tl-location">Klang, Selangor</div>
-      <div class="tl-badges">
-        <span class="tl-badge" data-en="Primary School" data-ms="Sekolah Rendah">Sekolah Rendah</span>
-        <span class="tl-badge gold">UPSR: 2A 2B 2C</span>
-      </div>
-    </div>
-    <div class="timeline-item" role="button" tabindex="0" onclick="openEducationModal('smtk')" onkeydown="handleStoryCardKey(event,'education','smtk')">
-      <div class="tl-logo tl-logo-secondary">
-        <img src="assets/logos/smk-tinggi-klang.png" alt="Logo SMK Tinggi Klang" onerror="this.style.display='none'">
-        <span>SMTK</span>
-      </div>
-      <div class="tl-year">2020 – 2024</div>
-      <div class="tl-school">SMK Tinggi Klang</div>
-      <div class="tl-location">Klang, Selangor</div>
-      <div class="tl-badges">
-        <span class="tl-badge" data-en="Secondary School" data-ms="Sekolah Menengah">Sekolah Menengah</span>
-        <span class="tl-badge gold">SPM: 5A 1B 2C 1D</span>
-        <span class="tl-badge pink" data-en="Yayasan Selangor Scholar" data-ms="Biasiswa Yayasan Selangor">Biasiswa Yayasan Selangor</span>
-        <span class="tl-badge" data-en="Boarding School" data-ms="Pelajar Asrama">Pelajar Asrama</span>
-      </div>
-    </div>
-    <div class="timeline-item" role="button" tabindex="0" onclick="openEducationModal('kmj')" onkeydown="handleStoryCardKey(event,'education','kmj')">
-      <div class="tl-logo tl-logo-matric">
-        <img src="assets/logos/kmj.png" alt="Logo Kolej Matrikulasi Johor" onerror="this.style.display='none'">
-        <span>KMJ</span>
-      </div>
-      <div class="tl-year">2025 – 2026</div>
-      <div class="tl-school">Kolej Matrikulasi Johor</div>
-      <div class="tl-location">Johor, Malaysia</div>
-      <div class="tl-badges">
-        <span class="tl-badge" data-en="Matriculation" data-ms="Matrikulasi">Matrikulasi</span>
-        <span class="tl-badge gold">PNGA: 3.93</span>
-        <span class="tl-badge pink" data-en="Applying UKM FTSM 2026" data-ms="Memohon UKM FTSM 2026">Memohon UKM FTSM 2026</span>
-      </div>
-    </div>
-  </div>
-
   <!-- Results -->
   <div class="result-grid">
     <div class="result-card reveal reveal-delay-1" role="button" tabindex="0" onclick="openEducationModal('upsr')" onkeydown="handleStoryCardKey(event,'education','upsr')">
@@ -346,12 +312,77 @@
     <div class="result-card reveal reveal-delay-2" role="button" tabindex="0" onclick="openEducationModal('spm')" onkeydown="handleStoryCardKey(event,'education','spm')">
       <div class="result-label">SPM</div>
       <div class="result-val">5A</div>
-      <div class="result-sub">2024 · 1B 2C 1D</div>
+      <div class="result-sub">1B 2C 1D, 2024</div>
     </div>
-    <div class="result-card reveal reveal-delay-3" role="button" tabindex="0" onclick="openEducationModal('pnga')" onkeydown="handleStoryCardKey(event,'education','pnga')">
-      <div class="result-label">PNGA</div>
-      <div class="result-val">3.93</div>
+    <div class="result-card reveal reveal-delay-3" role="button" tabindex="0" onclick="openEducationModal('pngk')" onkeydown="handleStoryCardKey(event,'education','pngk')">
+      <div class="result-label">PNGK</div>
+      <div class="result-val">3.83</div>
       <div class="result-sub" data-en="Matriculation" data-ms="Matrikulasi">Matrikulasi</div>
+    </div>
+  </div>
+
+  <!-- Timeline -->
+  <div class="timeline reveal">
+    <div class="timeline-item" role="button" tabindex="0" onclick="openEducationModal('skksi')" onkeydown="handleStoryCardKey(event,'education','skksi')">
+      <div class="tl-logo tl-logo-primary">
+        <img loading="lazy" decoding="async" src="assets/logos/sk-sungai-kapar-indah.jpg" alt="Logo SK Sungai Kapar Indah" onerror="this.style.display='none'">
+        <span>SKSI</span>
+      </div>
+      <div class="tl-year">2014 – 2017</div>
+      <div class="tl-school">SK Sungai Kapar Indah</div>
+      <div class="tl-location">Klang, Selangor</div>
+      <div class="tl-badges"><span class="tl-badge" data-en="Primary School" data-ms="Sekolah Rendah">Sekolah Rendah</span></div>
+    </div>
+    <div class="timeline-item" role="button" tabindex="0" onclick="openEducationModal('skrp')" onkeydown="handleStoryCardKey(event,'education','skrp')">
+      <div class="tl-logo tl-logo-primary">
+        <img loading="lazy" decoding="async" src="assets/logos/sk-rantau-panjang.png" alt="Logo SK Rantau Panjang" onerror="this.style.display='none'">
+        <span>SKRP</span>
+      </div>
+      <div class="tl-year">2018 – 2019</div>
+      <div class="tl-school">SK Rantau Panjang</div>
+      <div class="tl-location">Klang, Selangor</div>
+      <div class="tl-badges">
+        <span class="tl-badge" data-en="Primary School" data-ms="Sekolah Rendah">Sekolah Rendah</span>
+      </div>
+    </div>
+    <div class="timeline-item" role="button" tabindex="0" onclick="openEducationModal('smtk')" onkeydown="handleStoryCardKey(event,'education','smtk')">
+      <div class="tl-logo tl-logo-secondary">
+        <img loading="lazy" decoding="async" src="assets/logos/smk-tinggi-klang.png" alt="Logo SMK Tinggi Klang" onerror="this.style.display='none'">
+        <span>SMTK</span>
+      </div>
+      <div class="tl-year">2020 – 2024</div>
+      <div class="tl-school">SMK Tinggi Klang</div>
+      <div class="tl-location">Klang, Selangor</div>
+      <div class="tl-badges">
+        <span class="tl-badge" data-en="Secondary School" data-ms="Sekolah Menengah">Sekolah Menengah</span>
+        <span class="tl-badge pink" data-en="Yayasan Selangor Scholar" data-ms="Biasiswa Yayasan Selangor">Biasiswa Yayasan Selangor</span>
+        <span class="tl-badge" data-en="Boarding School" data-ms="Pelajar Asrama">Pelajar Asrama</span>
+      </div>
+    </div>
+    <div class="timeline-item" role="button" tabindex="0" onclick="openEducationModal('kmj')" onkeydown="handleStoryCardKey(event,'education','kmj')">
+      <div class="tl-logo tl-logo-matric">
+        <img loading="lazy" decoding="async" src="assets/logos/kmj.png" alt="Logo Kolej Matrikulasi Johor" onerror="this.style.display='none'">
+        <span>KMJ</span>
+      </div>
+      <div class="tl-year">2025 – 2026</div>
+      <div class="tl-school">Kolej Matrikulasi Johor</div>
+      <div class="tl-location">Johor, Malaysia</div>
+      <div class="tl-badges">
+        <span class="tl-badge" data-en="Matriculation" data-ms="Matrikulasi">Matrikulasi</span>
+      </div>
+    </div>
+    <div class="timeline-item" role="button" tabindex="0" onclick="openEducationModal('upsi')" onkeydown="handleStoryCardKey(event,'education','upsi')">
+      <!-- Official logo: https://www.upsi.edu.my/legacy/ -->
+      <div class="tl-logo tl-logo-upsi">
+        <img src="assets/logos/upsi.png" alt="Logo Universiti Pendidikan Sultan Idris (UPSI)" loading="lazy" decoding="async" onerror="this.style.display='none'">
+        <span>UPSI</span>
+      </div>
+      <div class="tl-year" data-en="Current" data-ms="Kini">Current</div>
+      <div class="tl-school">Universiti Pendidikan Sultan Idris (UPSI)</div>
+      <div class="tl-badges">
+        <span class="tl-badge" data-en="Bachelor of Software Engineering (Educational Software) with Honours (AC10)" data-ms="Sarjana Muda Kejuruteraan Perisian (Perisian Pendidikan) dengan Kepujian (AC10)">Bachelor of Software Engineering (Educational Software) with Honours (AC10)</span>
+        <span class="tl-badge gold" data-en="Enrolled student" data-ms="Pelajar berdaftar">Enrolled student</span>
+      </div>
     </div>
   </div>
 
@@ -413,13 +444,19 @@
           <h2 data-en="Education" data-ms="Pendidikan">Pendidikan</h2>
         </div>
         <div class="resume-entry-list">
+          <a class="resume-entry resume-entry-active" href="#achievements">
+            <span class="resume-entry-arrow" aria-hidden="true">↗</span>
+            <strong>Universiti Pendidikan Sultan Idris (UPSI)</strong>
+            <span data-en="Bachelor of Software Engineering (Educational Software) with Honours (AC10)" data-ms="Sarjana Muda Kejuruteraan Perisian (Perisian Pendidikan) dengan Kepujian (AC10)">Bachelor of Software Engineering (Educational Software) with Honours (AC10)</span>
+            <small data-en="Current" data-ms="Kini">Current</small>
+          </a>
           <a class="resume-entry" href="#achievements">
             <span class="resume-entry-arrow" aria-hidden="true">↗</span>
             <strong>Kolej Matrikulasi Johor</strong>
-            <span data-en="Computer Science · PNGA 3.93" data-ms="Sains Komputer · PNGA 3.93">Sains Komputer · PNGA 3.93</span>
+            <span data-en="Computer Science · PNGK 3.83" data-ms="Sains Komputer · PNGK 3.83">Sains Komputer · PNGK 3.83</span>
             <small>2025 - 2026</small>
           </a>
-          <a class="resume-entry resume-entry-active" href="#achievements">
+          <a class="resume-entry" href="#achievements">
             <span class="resume-entry-arrow" aria-hidden="true">↗</span>
             <strong>SMK Tinggi Klang</strong>
             <span>SPM - 5A 1B 2C 1D</span>
@@ -496,7 +533,7 @@
         <div class="resume-btns">
           <a class="btn-primary" id="resumeBtn" href="#" target="_blank" rel="noopener" data-en="↓ Download PDF" data-ms="↓ Muat Turun PDF" style="display:none;">↓ Muat Turun PDF</a>
           <a class="btn-ghost resume-open-btn" id="resumeOpenBtn" href="#" target="_blank" rel="noopener" data-en="Open Resume" data-ms="Buka Resume" style="display:none;">Buka Resume</a>
-          <a class="btn-ghost resume-contact-btn" href="#contact" data-en="Get in Touch" data-ms="Hubungi Saya">Hubungi Saya</a>
+          <a class="btn-ghost resume-contact-btn" href="#contact" data-en="Get in touch" data-ms="Hubungi saya">Hubungi saya</a>
         </div>
       </div>
     </aside>
@@ -505,7 +542,7 @@
 
 <!-- ── CONTACT ── -->
 <section id="contact">
-  <div class="section-tag reveal" data-en="Get in Touch" data-ms="Hubungi Saya">Hubungi Saya</div>
+  <div class="section-tag reveal" data-en="Get in touch" data-ms="Hubungi saya">Hubungi saya</div>
   <h2 class="section-title reveal" data-en="Let's <span>Connect</span>" data-ms="Jom <span>Berhubung</span>">Jom <span>Berhubung</span></h2>
   <p class="section-sub reveal"
     data-en="Feel free to reach out — always happy to connect with fellow tech enthusiasts."
@@ -523,15 +560,15 @@
   <div class="contact-grid">
     <div class="contact-cards reveal">
       <a href="mailto:irhamnursyafizan@gmail.com" class="ccard">
-        <div class="ccard-icon"><img src="https://cdn.simpleicons.org/gmail/EA4335" alt="Email"></div>
+        <div class="ccard-icon"><img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/gmail/EA4335" alt="Email"></div>
         <div><div class="ccard-label" data-en="Email" data-ms="E-mel">E-mel</div><div class="ccard-val">irhamnursyafizan@gmail.com</div></div>
       </a>
       <a href="https://instagram.com/bambamswift" class="ccard" target="_blank" rel="noopener">
-        <div class="ccard-icon"><img src="https://cdn.simpleicons.org/instagram/E4405F" alt="Instagram"></div>
+        <div class="ccard-icon"><img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/instagram/E4405F" alt="Instagram"></div>
         <div><div class="ccard-label">Instagram</div><div class="ccard-val">@bambamswift</div></div>
       </a>
       <a href="https://github.com/bambam0711" class="ccard" target="_blank" rel="noopener">
-        <div class="ccard-icon"><img src="https://cdn.simpleicons.org/github/FFFFFF" alt="GitHub"></div>
+        <div class="ccard-icon"><img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/github/FFFFFF" alt="GitHub"></div>
         <div><div class="ccard-label">GitHub</div><div class="ccard-val">github.com/bambam0711</div></div>
       </a>
       <a href="https://www.linkedin.com/in/irham-nursyafizan-41bb5740a/" class="ccard" target="_blank" rel="noopener">
@@ -582,7 +619,7 @@
 <!-- ── LIGHTBOX ── -->
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
   <span class="lightbox-close">&#x2715;</span>
-  <img id="lightboxImg" src="" alt="gambar">
+  <img id="lightboxImg" alt="gambar" decoding="async">
 </div>
 
 <div class="toast" id="siteToast"></div>
@@ -592,6 +629,7 @@
 
 <script src="chatbot.js"></script>
 <script src="main.js"></script>
-<script src="refinement.js"></script>
+<script src="motion.js" defer></script>
+
 </body>
 </html>

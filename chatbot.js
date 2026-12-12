@@ -11,11 +11,11 @@
   const FAQ = [
     {
       keywords: ['nama', 'name', 'siapa', 'who', 'pengenalan', 'introduce'],
-      answer: 'Saya <b>Irham Nursyafizan bin Ramli</b>, juga dikenali sebagai <b>bambam</b>. Saya student developer dari Malaysia yang fokus pada <b>web apps</b>, <b>IoT systems</b>, AI/data dan projek teknologi praktikal.'
+      answer: 'Saya <b>Irham Nursyafizan bin Ramli</b>, juga dikenali sebagai <b>bambam</b>. Saya pelajar <b>Universiti Pendidikan Sultan Idris (UPSI)</b> dalam program <b>Sarjana Muda Kejuruteraan Perisian (Perisian Pendidikan) dengan Kepujian (AC10)</b> dan student developer dari Malaysia yang fokus pada <b>web apps</b>, <b>IoT systems</b>, AI/data dan projek teknologi praktikal.'
     },
     {
       keywords: ['projek', 'project', 'buat apa', 'kerja', 'hasil'],
-      answer: 'Projek utama saya termasuk <b>FlowSense Dashboard</b> untuk monitor status air tandas secara realtime, <b>FlowSense IoT Prototype</b> dengan ESP32/sensor/Telegram bot, dan <b>Smart Attendance Verification System</b> menggunakan PHP + MySQL. Boleh scroll ke <a href="#projects" style="color:#7c6aff">bahagian Projek</a>.'
+      answer: 'Projek utama saya termasuk <b>FlowSense Dashboard</b> untuk monitor status air tandas secara realtime, <b>FlowSense IoT Prototype</b> dengan ESP32/sensor/Telegram bot, dan <b>Smart Attendance Verification System</b> menggunakan PHP + MySQL. Boleh scroll ke <a href="#projects" style="color:var(--accent-text,#0A6E8A)">bahagian Projek</a>.'
     },
     {
       keywords: ['flowsense', 'water', 'air', 'tandas', 'toilet', 'esp32', 'iot'],
@@ -30,24 +30,20 @@
       answer: 'Stack saya sekarang: <b>HTML, CSS, JavaScript</b> untuk frontend, <b>Python</b> untuk automasi/data, <b>PHP + MySQL</b> untuk sistem web, <b>Firebase/Supabase</b> untuk backend data, dan <b>ESP32/Arduino/Blynk</b> untuk IoT.'
     },
     {
-      keywords: ['education', 'pendidikan', 'sekolah', 'belajar', 'study', 'matrikulasi', 'spm', 'result'],
-      answer: 'Saya sekarang di <b>Kolej Matrikulasi Johor</b> dalam aliran Sains Komputer dengan <b>PNGA 3.93</b>. Sebelum ni saya di <b>SMK Tinggi Klang</b>, keputusan SPM <b>5A 1B 2C 1D</b>. Saya juga pernah di SK Sungai Kapar Indah dan SK Rantau Panjang.'
+      keywords: ['education', 'pendidikan', 'sekolah', 'belajar', 'study', 'upsi', 'ac10', 'universiti pendidikan sultan idris', 'software engineering', 'kejuruteraan perisian', 'universiti', 'university', 'course', 'kos', 'matrikulasi', 'spm', 'result'],
+      answer: 'Saya kini merupakan pelajar rasmi <b>Universiti Pendidikan Sultan Idris (UPSI)</b> dalam program <b>Sarjana Muda Kejuruteraan Perisian (Perisian Pendidikan) dengan Kepujian (AC10)</b>. Sebelum ini, saya belajar di <b>Kolej Matrikulasi Johor</b> dalam aliran Sains Komputer dengan <b>PNGK 3.83</b>. Sebelum ni saya di <b>SMK Tinggi Klang</b>, keputusan SPM <b>5A 1B 2C 1D</b>. Saya juga pernah di SK Sungai Kapar Indah dan SK Rantau Panjang.'
     },
     {
       keywords: ['achievement', 'pencapaian', 'award', 'anugerah', 'sijil', 'certificate'],
-      answer: 'Antara pencapaian saya: <b>Calon Eksklusif SPM</b>, <b>Pelajar Harapan</b> dari Tingkatan 3 hingga 5, <b>Pelajar Cemerlang SPM</b>, dan <b>Biasiswa Yayasan Selangor</b>. Boleh buka <a href="#achievements" style="color:#7c6aff">bahagian Pencapaian</a> untuk sijil dan cerita ringkas.'
+      answer: 'Antara pencapaian saya: <b>Calon Eksklusif SPM</b>, <b>Pelajar Harapan</b> dari Tingkatan 3 hingga 5, <b>Pelajar Cemerlang SPM</b>, dan <b>Biasiswa Yayasan Selangor</b>. Boleh buka <a href="#achievements" style="color:var(--accent-text,#0A6E8A)">bahagian Pencapaian</a> untuk sijil dan cerita ringkas.'
     },
     {
       keywords: ['contact', 'hubungi', 'email', 'instagram', 'reach', 'linkedin', 'github'],
-      answer: 'Boleh hubungi saya melalui:<br><b>Email:</b> irhamnursyafizan@gmail.com<br><b>Instagram:</b> @bambamswift<br><b>GitHub:</b> github.com/bambam0711<br><b>LinkedIn:</b> irham-nursyafizan<br>Atau terus ke <a href="#contact" style="color:#7c6aff">bahagian Hubungi</a>.'
-    },
-    {
-      keywords: ['ukm', 'universiti', 'university', 'degree', 'course', 'program', 'ftsm'],
-      answer: 'Saya sedang mensasarkan <b>UKM FTSM 2026</b> sebab minat saya dekat dengan web, AI, data dan sistem yang boleh bantu orang. Saya nak sambung laluan komputer dengan lebih serius di peringkat degree.'
+      answer: 'Boleh hubungi saya melalui:<br><b>Email:</b> irhamnursyafizan@gmail.com<br><b>Instagram:</b> @bambamswift<br><b>GitHub:</b> github.com/bambam0711<br><b>LinkedIn:</b> irham-nursyafizan<br>Atau terus ke <a href="#contact" style="color:var(--accent-text,#0A6E8A)">bahagian Hubungi</a>.'
     },
     {
       keywords: ['resume', 'cv', 'pdf', 'download'],
-      answer: 'Kalau CV/resume tersedia, button <b>Download CV</b> akan muncul di hero dan <a href="#resume" style="color:#7c6aff">bahagian Resume</a>. Di situ juga ada ringkasan pendidikan, pengalaman projek dan contact.'
+      answer: 'Kalau CV/resume tersedia, button <b>Download CV</b> akan muncul di hero dan <a href="#resume" style="color:var(--accent-text,#0A6E8A)">bahagian Resume</a>. Di situ juga ada ringkasan pendidikan, pengalaman projek dan contact.'
     },
     {
       keywords: ['website', 'buat', 'build', 'design', 'portfolio', 'portfolio ini', 'web ini', 'laman', 'site'],
@@ -59,7 +55,7 @@
     },
     {
       keywords: ['hello', 'hi', 'hey', 'helo', 'alo', 'assalamualaikum', 'salam'],
-      answer: 'Hello! Saya Asisten Portfolio <b>bambam</b>. Boleh tanya tentang projek, kemahiran, pendidikan, pencapaian, UKM FTSM, resume atau cara hubungi Irham.'
+      answer: 'Hello! Saya Asisten Portfolio <b>bambam</b>. Boleh tanya tentang projek, kemahiran, pendidikan, pencapaian, resume atau cara hubungi Irham.'
     },
     {
       keywords: ['terima kasih', 'thanks', 'thank you', 'tq', 'thx'],
@@ -81,20 +77,20 @@
     }
     #chat-toggle {
       width: 52px; height: 52px; border-radius: 50%;
-      background: linear-gradient(135deg, #7c6aff, #ff6a9b);
+      background: var(--primary, #10243A);
       border: none; cursor: pointer; display: flex;
       align-items: center; justify-content: center;
-      box-shadow: 0 4px 20px rgba(124,106,255,0.4);
+      box-shadow: 0 4px 20px rgba(10,110,138,0.4);
       transition: transform 0.2s, box-shadow 0.2s;
       font-size: 22px;
     }
-    #chat-toggle:hover { transform: scale(1.08); box-shadow: 0 6px 24px rgba(124,106,255,0.5); }
+    #chat-toggle:hover { transform: scale(1.08); box-shadow: 0 6px 24px rgba(10,110,138,0.5); }
 
     #chat-window {
       position: fixed; bottom: 88px; right: 24px;
       width: 320px; max-height: 460px;
       background: var(--bg, #0a0a0f);
-      border: 1px solid rgba(124,106,255,0.2);
+      border: 1px solid rgba(10,110,138,0.2);
       border-radius: 16px; overflow: hidden;
       box-shadow: 0 8px 40px rgba(0,0,0,0.4);
       display: none; flex-direction: column;
@@ -105,46 +101,46 @@
 
     #chat-header {
       padding: 14px 16px;
-      background: linear-gradient(135deg, rgba(124,106,255,0.15), rgba(255,106,155,0.1));
-      border-bottom: 1px solid rgba(124,106,255,0.2);
+      background: linear-gradient(135deg, rgba(10,110,138,0.15), rgba(255,194,26,0.1));
+      border-bottom: 1px solid rgba(10,110,138,0.2);
       display: flex; align-items: center; gap: 10px;
     }
     #chat-avatar {
       width: 32px; height: 32px; border-radius: 50%;
-      background: linear-gradient(135deg, #7c6aff, #ff6a9b);
+      background: var(--primary, #10243A);
       display: flex; align-items: center; justify-content: center;
       font-size: 14px; flex-shrink: 0;
     }
     #chat-header-info { flex: 1; }
-    #chat-header-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; color: var(--text, #f0eeff); }
-    #chat-header-status { font-size: 10px; color: #55ff96; display: flex; align-items: center; gap: 4px; }
-    #chat-header-status::before { content:''; width:6px; height:6px; border-radius:50%; background:#55ff96; display:inline-block; animation: blink2 1.5s infinite; }
+    #chat-header-name { font-family: var(--font-display, sans-serif); font-weight: 700; font-size: 13px; color: var(--text, #f0eeff); }
+    #chat-header-status { font-size: 10px; color: #22A35A; display: flex; align-items: center; gap: 4px; }
+    #chat-header-status::before { content:''; width:6px; height:6px; border-radius:50%; background:#22A35A; display:inline-block; animation: blink2 1.5s infinite; }
     @keyframes blink2 { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
     #chat-close { background:none; border:none; color:var(--muted,#888aaa); font-size:18px; cursor:pointer; padding:0; line-height:1; }
 
     #chat-messages {
       flex: 1; overflow-y: auto; padding: 14px;
       display: flex; flex-direction: column; gap: 10px;
-      scrollbar-width: thin; scrollbar-color: rgba(124,106,255,0.2) transparent;
+      scrollbar-width: thin; scrollbar-color: rgba(10,110,138,0.2) transparent;
     }
     .msg { display: flex; gap: 8px; max-width: 90%; }
     .msg.user { align-self: flex-end; flex-direction: row-reverse; }
     .msg-bubble {
       padding: 9px 12px; border-radius: 12px;
       font-size: 12px; line-height: 1.6;
-      font-family: 'DM Mono', monospace;
+      font-family: inherit;
     }
     .msg.bot .msg-bubble {
-      background: rgba(124,106,255,0.1); border: 1px solid rgba(124,106,255,0.2);
+      background: rgba(10,110,138,0.1); border: 1px solid rgba(10,110,138,0.2);
       color: var(--text, #f0eeff); border-radius: 4px 12px 12px 12px;
     }
     .msg.user .msg-bubble {
-      background: linear-gradient(135deg, #7c6aff, #ff6a9b);
-      color: #fff; border-radius: 12px 4px 12px 12px;
+      background: var(--primary, #10243A);
+      color: var(--on-primary, #fff); border-radius: 12px 4px 12px 12px;
     }
     .msg-avatar {
       width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
-      background: linear-gradient(135deg, #7c6aff, #ff6a9b);
+      background: var(--primary, #10243A);
       display: flex; align-items: center; justify-content: center; font-size: 12px;
       align-self: flex-end;
     }
@@ -152,32 +148,32 @@
     /* quick replies */
     #quick-replies {
       padding: 8px 14px; display: flex; flex-wrap: wrap; gap: 6px;
-      border-top: 1px solid rgba(124,106,255,0.1);
+      border-top: 1px solid rgba(10,110,138,0.1);
     }
     .qr-btn {
-      background: rgba(124,106,255,0.08); border: 1px solid rgba(124,106,255,0.2);
-      color: #7c6aff; font-family: 'DM Mono', monospace;
+      background: rgba(10,110,138,0.08); border: 1px solid rgba(10,110,138,0.2);
+      color: var(--accent-text, #0A6E8A); font-family: inherit;
       font-size: 10px; padding: 4px 10px; border-radius: 20px;
       cursor: pointer; transition: all 0.2s; white-space: nowrap;
     }
-    .qr-btn:hover { background: rgba(124,106,255,0.18); }
+    .qr-btn:hover { background: rgba(10,110,138,0.18); }
 
     #chat-input-row {
-      padding: 10px 14px; border-top: 1px solid rgba(124,106,255,0.15);
+      padding: 10px 14px; border-top: 1px solid rgba(10,110,138,0.15);
       display: flex; gap: 8px; align-items: center;
     }
     #chat-input {
       flex: 1; background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(124,106,255,0.2); border-radius: 8px;
+      border: 1px solid rgba(10,110,138,0.2); border-radius: 8px;
       padding: 8px 10px; color: var(--text, #f0eeff);
-      font-family: 'DM Mono', monospace; font-size: 11px;
+      font-family: inherit; font-size: 11px;
       outline: none; transition: border-color 0.2s;
     }
-    #chat-input:focus { border-color: #7c6aff; }
+    #chat-input:focus { border-color: var(--accent-text, #0A6E8A); }
     #chat-input::placeholder { color: #888aaa; }
     #chat-send {
       width: 32px; height: 32px; border-radius: 50%;
-      background: linear-gradient(135deg, #7c6aff, #ff6a9b);
+      background: var(--primary, #10243A);
       border: none; cursor: pointer; display: flex;
       align-items: center; justify-content: center;
       font-size: 14px; transition: opacity 0.2s;
@@ -188,7 +184,7 @@
     .typing-dots { display: flex; gap: 4px; padding: 4px 0; }
     .typing-dots span {
       width: 6px; height: 6px; border-radius: 50%;
-      background: #7c6aff; animation: bounce 1.2s infinite;
+      background: var(--accent-text, #0A6E8A); animation: bounce 1.2s infinite;
     }
     .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
     .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
@@ -262,7 +258,7 @@
     const win = document.getElementById('chat-window');
     win.classList.toggle('open', isOpen);
     if (isOpen && document.getElementById('chat-messages').children.length === 0) {
-      setTimeout(() => addBotMsg('Hello! Saya Asisten Portfolio <b>bambam</b> 🤖<br>Boleh tanya tentang projek, FlowSense, kemahiran, pendidikan, pencapaian, UKM FTSM, resume atau cara hubungi Irham.'), 300);
+      setTimeout(() => addBotMsg('Hello! Saya Asisten Portfolio <b>bambam</b> 🤖<br>Boleh tanya tentang projek, FlowSense, kemahiran, pendidikan, pencapaian, resume atau cara hubungi Irham.'), 300);
     }
   };
 

@@ -2,6 +2,8 @@
   const SUPABASE_KEY = 'sb_publishable_kC5qI2H0sQHDhhtfQ-GM9g_19SJi8WH';
 
   let allProjects = [];
+  let cfProjects = [];
+  let cfIndex = 0;
   let allCerts = [];
   let activeProjectFilter = 'all';
   let activeCertFilter = 'all';
@@ -290,7 +292,7 @@
 
   function renderProjects(projects) {
     const bento = document.getElementById('bento');
-    const lang = localStorage.getItem('lang') || 'ms';
+    const lang = localStorage.getItem('lang') || 'en';
     if (!projects.length) {
       const query = (document.getElementById('projectSearch')?.value || '').trim();
       const isFiltered = activeProjectFilter !== 'all' || query;
@@ -303,25 +305,92 @@
         </div>`;
       return;
     }
-    bento.innerHTML = projects.map((p) => {
-      const meta = parseProjectMeta(p.link);
-      const imgHtml = p.image_url ? `<img class="pimg" src="${p.image_url}" alt="${p.name}" onerror="this.style.display='none'">` : '';
-      const fallbackHtml = p.image_url ? '' : `<div class="pimg-placeholder ${p.category || 'other'}"><span>${(p.category || 'PR').slice(0, 2).toUpperCase()}</span></div>`;
-      const tagsHtml = p.tags ? p.tags.split(',').map(t => `<span class="ptag">${t.trim()}</span>`).join('') : '';
-      const status = meta.status || (meta.demo ? 'Completed' : 'Case Study');
-      const action = lang === 'ms' ? 'Buka Detail' : 'Open Details';
-      const desc = localizedProjectText(p.description, lang);
+    cfProjects = projects;
+    cfIndex = Math.min(cfIndex, projects.length - 1);
+    const ms = lang === 'ms';
+    const slides = projects.map((p, i) => {
+      const media = p.image_url
+        ? `<img class="pimg" src="${p.image_url}" alt="" loading="${i < 3 ? 'eager' : 'lazy'}" decoding="async" onerror="this.remove()">`
+        : '';
       return `
-        <div class="pcard" data-cat="${p.category || 'other'}" role="button" tabindex="0" onclick="openModal(${p.id})" onkeydown="handleProjectCardKey(event, ${p.id})" style="cursor:pointer;">
-          <div class="${barClass(p.category)}"></div>
-          <div class="pcard-top"><span class="project-status ${statusClass(status)}">${meta.featured ? 'Featured' : status}</span><span class="project-category">${p.category || 'other'}</span></div>
-          ${imgHtml || fallbackHtml}
-          <div class="ptitle">${p.name}</div>
-          <div class="pdesc">${desc}</div>
-          <div class="ptags">${tagsHtml}</div>
-          <div class="pcard-action">${action} &#8599;</div>
-        </div>`;
+        <button type="button" class="cf-slide" data-i="${i}" data-cat="${p.category || 'other'}" aria-label="${p.name}">
+          <span class="pimg-placeholder ${p.category || 'other'}"><span>${(p.category || 'PR').slice(0, 2).toUpperCase()}</span></span>
+          ${media}
+        </button>`;
     }).join('');
+    const dots = projects.map((p, i) => `<button type="button" class="cf-dot" data-i="${i}" aria-label="${p.name}"></button>`).join('');
+    const nav = projects.length > 1 ? `
+        <button type="button" class="cf-nav cf-prev" data-step="-1" aria-label="${ms ? 'Projek sebelum' : 'Previous project'}">&#8249;</button>
+        <button type="button" class="cf-nav cf-next" data-step="1" aria-label="${ms ? 'Projek seterusnya' : 'Next project'}">&#8250;</button>` : '';
+    bento.innerHTML = `
+      <div class="cflow">
+        <div class="cf-stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="${ms ? 'Projek' : 'Projects'}">${slides}${nav}</div>
+        ${projects.length > 1 ? `<div class="cf-dots">${dots}</div>` : ''}
+        <div class="cf-info" aria-live="polite"></div>
+      </div>`;
+    bindCoverflow(bento.querySelector('.cflow'));
+    cfGo(cfIndex);
+  }
+
+  /* ── Projects coverflow: centre card + angled neighbours ─────────────── */
+
+  function cfGo(i) {
+    const root = document.querySelector('#bento .cflow');
+    const n = cfProjects.length;
+    if (!root || !n) return;
+    cfIndex = ((i % n) + n) % n;
+    root.querySelectorAll('.cf-slide').forEach((s) => {
+      let d = Number(s.dataset.i) - cfIndex;
+      if (n > 2) { if (d > n / 2) d -= n; if (d < -n / 2) d += n; }
+      s.dataset.pos = Math.max(-3, Math.min(3, d));
+      s.tabIndex = d === 0 ? 0 : -1;
+      s.setAttribute('aria-hidden', Math.abs(d) > 1 ? 'true' : 'false');
+    });
+    root.querySelectorAll('.cf-dot').forEach((dot) => dot.setAttribute('aria-current', Number(dot.dataset.i) === cfIndex ? 'true' : 'false'));
+
+    const p = cfProjects[cfIndex];
+    const lang = localStorage.getItem('lang') || 'en';
+    const meta = parseProjectMeta(p.link);
+    const status = meta.status || (meta.demo ? 'Completed' : 'Case Study');
+    const tagsHtml = p.tags ? p.tags.split(',').map(t => `<span class="ptag">${t.trim()}</span>`).join('') : '';
+    root.querySelector('.cf-info').innerHTML = `
+      <div class="pcard-top"><span class="project-status ${statusClass(status)}">${meta.featured ? 'Featured' : status}</span><span class="project-category">${p.category || 'other'}</span></div>
+      <h3 class="ptitle">${p.name}</h3>
+      <p class="pdesc">${localizedProjectText(p.description, lang)}</p>
+      <div class="ptags">${tagsHtml}</div>
+      <button type="button" class="btn-primary cf-open" onclick="openModal(${p.id})">${lang === 'ms' ? 'Buka detail' : 'Open details'}</button>`;
+  }
+
+  function bindCoverflow(root) {
+    if (!root) return;
+    const stage = root.querySelector('.cf-stage');
+    root.addEventListener('click', (e) => {
+      const step = e.target.closest('.cf-nav');
+      if (step) return cfGo(cfIndex + Number(step.dataset.step));
+      const dot = e.target.closest('.cf-dot');
+      if (dot) return cfGo(Number(dot.dataset.i));
+      const slide = e.target.closest('.cf-slide');
+      if (!slide || root.dataset.dragged) return;
+      const i = Number(slide.dataset.i);
+      if (i === cfIndex) openModal(cfProjects[i].id); else cfGo(i);
+    });
+    stage.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); cfGo(cfIndex - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); cfGo(cfIndex + 1); }
+    });
+    // Swipe on touch / drag with mouse.
+    let x0 = null;
+    stage.addEventListener('pointerdown', (e) => { x0 = e.clientX; delete root.dataset.dragged; });
+    stage.addEventListener('pointerup', (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0;
+      x0 = null;
+      if (Math.abs(dx) > 40) {
+        root.dataset.dragged = '1';
+        cfGo(cfIndex + (dx < 0 ? 1 : -1));
+        setTimeout(() => delete root.dataset.dragged, 0);
+      }
+    });
   }
 
   function resetProjectFilters() {
@@ -368,28 +437,15 @@
   const infoStories = {
     current: {
       category: { ms: 'Kini', en: 'Currently' },
-      title: { ms: 'Kolej Matrikulasi Johor', en: 'Kolej Matrikulasi Johor' },
-      tags: ['Matrikulasi', 'Sains Komputer', 'PNGA 3.93'],
+      title: { ms: 'Universiti Pendidikan Sultan Idris (UPSI)', en: 'Universiti Pendidikan Sultan Idris (UPSI)' },
+      tags: ['UPSI', 'AC10'],
       desc: {
-        ms: 'Di sini saya sedang bina asas akademik yang lebih kuat, daripada disiplin belajar harian sampai cara fikir yang lebih tersusun. Matrikulasi ajar saya hadap jadual padat, tugasan, latihan, dan masa yang perlu dibahagi dengan betul.\n\nAntara benda yang saya belajar ialah kekal konsisten walaupun penat, berani tanya lecturer bila tak jelas, dan bekerjasama dengan kawan-kawan bila topik jadi berat. Bagi saya, bahagian ini penting sebab ia tunjuk perjalanan sebenar, bukan cuma nombor keputusan.',
-        en: 'This is where I am building a stronger academic foundation, from daily study discipline to clearer problem-solving habits. Matriculation taught me how to handle packed schedules, assignments, practice work, and time management.\n\nI learned to stay consistent when things get tiring, ask lecturers when something is unclear, and work with friends when a topic gets heavy. This part matters because it shows the real journey, not just the result.'
+        ms: 'Saya kini merupakan pelajar rasmi Universiti Pendidikan Sultan Idris (UPSI) dalam program Sarjana Muda Kejuruteraan Perisian (Perisian Pendidikan) dengan Kepujian (AC10). Sebelum ini, saya mengikuti aliran Sains Komputer di Kolej Matrikulasi Johor dengan PNGK 3.83.',
+        en: 'I am now officially enrolled at Universiti Pendidikan Sultan Idris (UPSI) in the Bachelor of Software Engineering (Educational Software) with Honours (AC10) programme. Previously, I studied Computer Science at Kolej Matrikulasi Johor, achieving a CGPA of 3.83.'
       },
       highlights: {
-        ms: ['Belajar mengurus masa dengan jadual yang padat', 'Berbincang dengan lecturer dan rakan bila stuck', 'Membina asas untuk sambung bidang komputer'],
-        en: ['Learning time management through a packed schedule', 'Discussing with lecturers and friends when stuck', 'Building the foundation for a computing degree']
-      }
-    },
-    apply: {
-      category: { ms: 'Memohon ke', en: 'Applying to' },
-      title: { ms: 'UKM FTSM 2026', en: 'UKM FTSM 2026' },
-      tags: ['UKM', 'FTSM', 'Computer Science'],
-      desc: {
-        ms: 'Saya sasarkan FTSM UKM sebab minat saya memang dekat dengan web, AI, data, dan sistem yang boleh bantu orang. Bagi saya, permohonan ini bukan sekadar pilih universiti, tapi langkah seterusnya untuk jadikan minat teknologi sebagai laluan yang lebih serius.\n\nSaya nak bawa pengalaman projek kecil, eksperimen coding, dan disiplin belajar dari matrikulasi ke peringkat degree. Kalau diterima, saya mahu terus aktif bina projek, masuk komuniti teknologi, dan belajar daripada pensyarah serta rakan yang lebih luas.',
-        en: 'I am aiming for UKM FTSM because my interests sit close to web, AI, data, and systems that can help people. For me, this application is not just about choosing a university, but about taking my tech interest more seriously.\n\nI want to bring my small project experience, coding experiments, and study discipline from matriculation into my degree journey. If accepted, I hope to keep building projects, join tech communities, and learn from more lecturers and peers.'
-      },
-      highlights: {
-        ms: ['Sasaran bidang komputer dan AI', 'Mahu aktif dengan projek dan komuniti', 'Bina laluan dari minat kepada kerjaya'],
-        en: ['Targeting computing and AI', 'Planning to stay active with projects and communities', 'Turning interest into a career path']
+        ms: ['Pelajar berdaftar UPSI', 'Sarjana Muda Kejuruteraan Perisian (Perisian Pendidikan) dengan Kepujian (AC10)', 'PNGK matrikulasi: 3.83'],
+        en: ['Enrolled UPSI student', 'Bachelor of Software Engineering (Educational Software) with Honours (AC10)', 'Matriculation CGPA: 3.83']
       }
     },
     location: {
@@ -431,7 +487,7 @@
   function openInfoModal(key) {
     const story = infoStories[key];
     if (!story) return;
-    const lang = localStorage.getItem('lang') || 'ms';
+    const lang = localStorage.getItem('lang') || 'en';
     const tagsHtml = story.tags.map(t => `<span class="modal-tag">${t}</span>`).join('');
     const points = story.highlights[lang].map(item => `<li>${item}</li>`).join('');
     document.getElementById('modalContent').innerHTML = `
@@ -674,7 +730,7 @@
   function openSkillModal(key) {
     const skill = skillStories[key];
     if (!skill) return;
-    const lang = localStorage.getItem('lang') || 'ms';
+    const lang = localStorage.getItem('lang') || 'en';
     const tagsHtml = skill.tags.map(t => `<span class="modal-tag">${t}</span>`).join('');
     const usesHtml = skill.uses[lang].map(item => `<li>${item}</li>`).join('');
     document.getElementById('modalContent').innerHTML = `
@@ -734,17 +790,30 @@
         en: ['Boarding student and Yayasan Selangor scholarship recipient', 'Started growing a tech interest', 'Prepared for SPM']
       }
     },
+    upsi: {
+      category: { ms: 'Universiti', en: 'University' },
+      title: 'Universiti Pendidikan Sultan Idris (UPSI)',
+      tags: ['UPSI', 'AC10'],
+      desc: {
+        ms: 'Saya kini merupakan pelajar rasmi Universiti Pendidikan Sultan Idris (UPSI) dalam program Sarjana Muda Kejuruteraan Perisian (Perisian Pendidikan) dengan Kepujian (AC10) selepas pengajian di Kolej Matrikulasi Johor.',
+        en: 'I am currently enrolled at Universiti Pendidikan Sultan Idris (UPSI) in the Bachelor of Software Engineering (Educational Software) with Honours (AC10) programme, following my studies at Kolej Matrikulasi Johor.'
+      },
+      highlights: {
+        ms: ['Pelajar berdaftar UPSI', 'Sarjana Muda Kejuruteraan Perisian (Perisian Pendidikan) dengan Kepujian (AC10)'],
+        en: ['Enrolled UPSI student', 'Bachelor of Software Engineering (Educational Software) with Honours (AC10)']
+      }
+    },
     kmj: {
       category: { ms: 'Matrikulasi', en: 'Matriculation' },
       title: 'Kolej Matrikulasi Johor',
-      tags: ['2025 - 2026', 'PNGA 3.93', 'UKM FTSM 2026'],
+      tags: ['2025 - 2026', 'PNGK 3.83'],
       desc: {
         ms: 'Matrikulasi ialah fasa saya bina momentum selepas SPM. Jadual lebih padat, topik lebih laju, dan saya perlu belajar urus masa dengan lebih matang. Di sini juga saya terus kuatkan portfolio, coding, dan sasaran ke bidang komputer.',
-        en: 'Matriculation is where I built momentum after SPM. The schedule is tighter, topics move faster, and I had to manage time more maturely. This is also where I continued strengthening my portfolio, coding, and computing goals.'
+        en: 'Matriculation is where I built momentum after SPM. The schedule was tighter, topics moved faster, and I had to manage time more maturely. This is also where I continued strengthening my portfolio, coding, and computing goals.'
       },
       highlights: {
-        ms: ['PNGA 3.93', 'Terus bina portfolio dan projek', 'Sasaran ke FTSM UKM'],
-        en: ['PNGA 3.93', 'Kept building portfolio and projects', 'Aiming for UKM FTSM']
+        ms: ['PNGK 3.83', 'Terus bina portfolio dan projek'],
+        en: ['PNGK 3.83', 'Kept building portfolio and projects']
       }
     },
     upsr: {
@@ -773,17 +842,17 @@
         en: ['Result: 5A 1B 2C 1D', 'Built revision discipline', 'Opened the path to matriculation']
       }
     },
-    pnga: {
+    pngk: {
       category: { ms: 'Keputusan', en: 'Result' },
-      title: 'PNGA 3.93',
-      tags: ['Matrikulasi', 'Semester result'],
+      title: 'PNGK 3.83',
+      tags: ['Matrikulasi', 'CGPA'],
       desc: {
-        ms: 'PNGA ini menunjukkan usaha saya untuk kekal konsisten di matrikulasi. Ia bukan sekadar nombor, tapi bukti saya boleh sesuaikan diri dengan pace belajar yang lebih laju.',
-        en: 'This PNGA shows my effort to stay consistent in matriculation. It is not just a number, but proof that I can adapt to a faster learning pace.'
+        ms: 'PNGK ini menunjukkan usaha saya untuk kekal konsisten di matrikulasi. Ia bukan sekadar nombor, tapi bukti saya boleh sesuaikan diri dengan pace belajar yang lebih laju.',
+        en: 'This PNGK shows my effort to stay consistent in matriculation. It is not just a number, but proof that I can adapt to a faster learning pace.'
       },
       highlights: {
-        ms: ['PNGA: 3.93', 'Konsisten dalam jadual padat', 'Motivasi untuk terus ke bidang komputer'],
-        en: ['PNGA: 3.93', 'Consistent in a packed schedule', 'Motivation to continue into computing']
+        ms: ['PNGK: 3.83', 'Konsisten dalam jadual padat', 'Motivasi untuk terus ke bidang komputer'],
+        en: ['PNGK: 3.83', 'Consistent in a packed schedule', 'Motivation to continue into computing']
       }
     }
   };
@@ -872,7 +941,7 @@
   };
 
   function renderEvidenceSlots(items) {
-    const lang = localStorage.getItem('lang') || 'ms';
+    const lang = localStorage.getItem('lang') || 'en';
     const label = lang === 'en' ? 'Certificate slot' : 'Ruang sijil';
     return items.map((item, i) => {
       const evidence = typeof item === 'string' ? { label: item } : item;
@@ -893,7 +962,7 @@
   function openEducationModal(key) {
     const story = educationStories[key];
     if (!story) return;
-    const lang = localStorage.getItem('lang') || 'ms';
+    const lang = localStorage.getItem('lang') || 'en';
     const tagsHtml = story.tags.map(t => `<span class="modal-tag">${t}</span>`).join('');
     const points = story.highlights[lang].map(item => `<li>${item}</li>`).join('');
     document.getElementById('modalContent').innerHTML = `
@@ -911,7 +980,7 @@
   function openAchievementModal(key) {
     const story = achievementStories[key];
     if (!story) return;
-    const lang = localStorage.getItem('lang') || 'ms';
+    const lang = localStorage.getItem('lang') || 'en';
     const tagsHtml = story.tags.map(t => `<span class="modal-tag">${t}</span>`).join('');
     const points = story.highlights[lang].map(item => `<li>${item}</li>`).join('');
     document.getElementById('modalContent').innerHTML = `
@@ -938,7 +1007,7 @@
   async function openModal(id) {
     const p = allProjects.find(p => p.id === id);
     if (!p) return;
-    const lang = localStorage.getItem('lang') || 'ms';
+    const lang = localStorage.getItem('lang') || 'en';
     const meta = parseProjectMeta(p.link);
     const heroImg = p.image_url ? `<img class="modal-hero-img" src="${p.image_url}" alt="${p.name}" onerror="this.style.display='none'">` : '';
     const tagsHtml = p.tags ? p.tags.split(',').map(t => `<span class="modal-tag">${t.trim()}</span>`).join('') : '';
@@ -1010,7 +1079,7 @@
     const gallery = document.getElementById('certGallery');
     const actions = document.getElementById('certGalleryActions');
     const featuredCerts = allCerts.slice(0, FEATURED_CERT_LIMIT);
-    const lang = localStorage.getItem('lang') || 'ms';
+    const lang = localStorage.getItem('lang') || 'en';
     if (!allCerts.length) {
       gallery.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--muted);">${lang === 'en' ? 'No certificates found.' : 'Tiada sijil dijumpai.'}</div>`;
       if (actions) actions.innerHTML = '';
@@ -1067,7 +1136,7 @@
   function openCertificateArchive() {
     activeCertFilter = 'all';
     certArchiveQuery = '';
-    const lang = localStorage.getItem('lang') || 'ms';
+    const lang = localStorage.getItem('lang') || 'en';
     document.getElementById('modalContent').innerHTML = `
       <div class="modal-body cert-archive-modal">
         <div class="modal-category">${lang === 'en' ? 'Proof archive' : 'Bukti / Sijil'}</div>
@@ -1093,7 +1162,7 @@
     const grid = document.getElementById('certArchiveGrid');
     const count = document.getElementById('certArchiveCount');
     if (!grid || !count) return;
-    const lang = localStorage.getItem('lang') || 'ms';
+    const lang = localStorage.getItem('lang') || 'en';
     const certs = getCertificateArchiveItems();
     count.textContent = lang === 'en'
       ? `${certs.length} certificate${certs.length === 1 ? '' : 's'} found`
@@ -1160,6 +1229,7 @@
   }
   function setLang(lang) {
     document.documentElement.setAttribute('data-lang', lang);
+    document.documentElement.lang = lang;
     document.getElementById('langThumb').classList.toggle('on', lang === 'en');
     document.getElementById('langToggle')?.setAttribute('aria-pressed', String(lang === 'en'));
     document.querySelectorAll('[data-en]').forEach(el => {
@@ -1180,11 +1250,13 @@
 
   // ── THEME ──
   function toggleTheme() {
-    const isLight = document.body.classList.toggle('light');
-    document.getElementById('thumb').classList.toggle('on', isLight);
-    document.getElementById('tlbl').textContent = isLight ? 'Light' : 'Dark';
-    document.getElementById('themeToggle')?.setAttribute('aria-pressed', String(isLight));
-    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+    // Light is the default theme; the toggle switches the dark-purple variant on and off.
+    const isDark = document.body.classList.toggle('dark');
+    document.getElementById('thumb').classList.toggle('on', isDark);
+    document.getElementById('tlbl').textContent = isDark ? 'Dark' : 'Light';
+    document.getElementById('themeToggle')?.setAttribute('aria-pressed', String(isDark));
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#0C1A2B' : '#EEF1F4');
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
   }
 
   function toggleMobileNav() {
@@ -1217,12 +1289,13 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModalDirect(); closeLightbox(); } });
 
   // ── INIT ──
-  setLang(localStorage.getItem('lang') || 'ms');
-  if (localStorage.getItem('theme') === 'light') {
-    document.body.classList.add('light');
+  setLang(localStorage.getItem('lang') || 'en');
+  if (localStorage.getItem('theme') === 'dark') {
+    document.body.classList.add('dark');
     document.getElementById('thumb').classList.add('on');
-    document.getElementById('tlbl').textContent = 'Light';
+    document.getElementById('tlbl').textContent = 'Dark';
     document.getElementById('themeToggle')?.setAttribute('aria-pressed', 'true');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#0C1A2B');
   }
   loadProjects();
   loadCerts();
